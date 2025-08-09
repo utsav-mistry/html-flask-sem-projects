@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+.upper-page {
+    padding: 50px;
+    font-size: 12px;
+}
+
+body {
+    font-family: "Lato", serif !important;
+}
+
+.upper-page a {
+    text-decoration: none;
+    color: black;
+    padding: 5px;
+}
+
+.grided {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    align-items: center;
+    justify-items: end;
+    gap: 20px; /* Added gap for spacing between the two columns */
+}
+
+.grided h2 {
+    padding: 20px;
+    padding-left: 0px;
+    margin: 5px;
+    margin-left: 0px;
+}
+
+.highlights {
+    margin: 5px;
+    padding: 7px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.custom-carousel-box {
+    background-color: whitesmoke;
+    padding: 7px;
+    border-radius: 15px;
+    width: 95%;
+    box-shadow: 0px 0px 30px 0px rgb(0, 0, 0, 37%);
+}
+
+.carousel-inner {
+    border-radius: 15px;
+}
+#guided-nav {
+    padding: 0px !important;
+    padding-top: 10px !important;
+    padding-left: 20px !important;
+    font-size: large;
+    background-color: white;
+    border-top: 2px solid black;
+    border-bottom: 2px solid black;
+    position: sticky !important;
+    top: 46px !important;
+    z-index: 10;
+}
+
+.nav-link {
+    padding: 5px;
+    margin: 0px;
+    padding-bottom: 15px;
+}
+
+.nav-item:has(.nav-link.active) {
+    transition: all 0.1s ease-in-out;
+    font-weight: 400;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+}
+
+.nav-item .nav-link.active {
+    transition: 0.1s ease-in-out !important;
+    border-bottom: 0px !important;
+}
+
+/* Ensure toggler icon is only visible on smaller screens */
+@media (max-width: 576px) {
+    .navbar-toggler {
+        display: block !important; /* Show the toggler on small screens */
+    }
+    .navbar-collapse {
+        display: none; /* Hide the navbar links by default */
+    }
+    .navbar-collapse.show {
+        display: block !important; /* Show links when toggler is clicked */
+    }
+}
+
+/* For larger screens, ensure the toggler icon is hidden and links are visible */
+@media (min-width: 577px) {
+    .navbar-toggler {
+        display: none !important;
+    }
+    .navbar-collapse {
+        display: block !important;
+    }
+}
+/* for the accordion */
+.question i {
+    font-size: 14px;
+    margin: 6px;
+    padding: 0px;
+    border: 0px;
+}
+
+.question {
+    font-size: 23px;
+    margin: 4px;
+    padding: 10px 25px;
+    display: flex;
+    justify-content: space-between;
+    transition: 0.35s ease;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+}
+
+.question:hover {
+    background-color: #f0f0fb;
+}
+
+.answer {
+    background-color: white;
+    height: 0px;
+    overflow: hidden;
+    transition: height 0.35s ease;
+}
+
+.answer p {
+    padding-top: 1rem;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.faq h3 {
+    margin: 2px;
+    font-size: medium;
+}
+
+.faq.active .answer {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 20px;
+    height: fit-content;
+    animation: fade 0.35s ease-in-out;
+}
+
+.faq i {
+    transition: 0.35s ease;
+}
+
+.faq.active i {
+    transform: rotate(180deg);
+    transition: 0.35s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+.answer img {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+}
+
+.lower i {
+    font-size: 1rem;
+    padding-left: 138px;
+    padding-top: 28px;
+}
+
+/* cards */
+.cards {
+    width: 80%;
+    height: 80%;
+    padding: 7px;
+}
+
+.cards p {
+    font-size: 14px;
+    text-align: justify;
+}
+
+/* For tablets and smaller screens */
+@media (max-width: 1024px) {
+    .grided,#section4 .card-back,#section5 .card-back {
+        grid-template-columns: 1fr 1fr !important;
+        margin-left: 70px; 
+    }
+    #guided-nav{
+        top: 47px !important;
+    }
+}
+
+/* For mobile screens */
+@media (max-width: 768px) {
+    .grided,#section4 .card-back,#section5 .card-back {
+        grid-template-columns: 1fr !important; 
+        gap: 10px !important; 
+        margin-left: 55px;
+    }
+    #guided-nav{
+        top: 47px !important;
+    }
+}
+@media (max-width: 572px) {
+    .grided,#section4 .card-back,#section5 .card-back {
+        grid-template-columns: 1fr !important; 
+        gap: 10px !important; 
+        margin-left: 55px;
+    }
+    #guided-nav{
+        top: 72px !important;
+    }
+}

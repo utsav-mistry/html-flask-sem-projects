@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer | Dashboard</title>
+    <link rel="icon" href="./assets/transperant-1.png" type="image/x-icon" />
+    <link rel="stylesheet" href="dashboard-style.css">
+    <link rel="stylesheet" href="./nav.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <ul class="mynav">
+        <li><a href="./dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="./home.html">Home</a></li>
+        <li><a href="./glories-of-gujarat.html">Glories of Gujarat</a></li>
+        <li><a href="./about-us-page.html">About Us</a></li>
+    </ul>
+
+    <div class="container-old">
+
+
+        <!-- Main Content -->
+        <div class="navigation-custom" style="z-index: 2;">
+            <ul>
+                <li>
+
+                    <a href="#" data-section="recent-activities">
+                        <span class="icon-custom logo"><img src="./assets/logo2(dark).jpg" alt=""></span>
+                        <span class="title">Gujarat Tourism</span>
+                    </a>
+
+                </li>
+
+                <li class="active">
+                    <a href="#" data-section="recent-activities">
+                        <span class="icon-custom"><i class="fa-solid fa-house"></i></span>
+                        <span class="title">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="bucket-list">
+                        <span class="icon-custom"><i class="fa-solid fa-cart-flatbed-suitcase"></i></span>
+                        <span class="title">Travel Bucket List</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="recent-places">
+                        <span class="icon-custom"><i class="fa-solid fa-map-location-dot"></i></span>
+                        <span class="title">Places Visited</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="expenses">
+                        <span class="icon-custom"><i class="fa-solid fa-money-bills"></i></span>
+                        <span class="title">Expenses</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="who-am-i">
+                        <span class="icon-custom"><i class="fa-solid fa-user"></i></span>
+                        <span class="title">Who am I?</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="settings">
+                        <span class="icon-custom"><i class="fa-solid fa-sliders"></i></span>
+                        <span class="title">Settings</span>
+                    </a>
+                </li>
+                <li style="margin-top: 150px;" class="logout">
+                    <a href="#" data-section="logout">
+                        <span class="icon-custom"><i class="fa-solid fa-arrow-right-from-bracket"></i></span>
+                        <span class="title">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="main-custom">
+
+            <div class="topbar-custom">
+                <div class="toggle-custom">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <div class="search-custom">
+                    <label>
+                        <input type="text" id="searchInput" placeholder="Search for places to Travel!">
+                        <i class="fa-solid fa-magnifying-glass" id="searchButton" onclick="searchGoogle()"></i>
+                    </label>
+                </div>
+                <div class="user">
+                    <a href="#" data-section="who-am-i">
+                        <span><img src="./assets/user.jpg" alt="User Image"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="cardBox">
+                <div class="card-custom">
+                    <div>
+                        <div class="numbers" id="placesVisited">0</div>
+                        <div class="cardName">Places Visited</div>
+                    </div>
+                    <div class="iconBox"><i class="fa-solid fa-route"></i></div>
+                </div>
+                <div class="card-custom">
+                    <div>
+                        <div class="numbers" id="placesLeft">0</div>
+                        <div class="cardName">Places Left to Visit</div>
+                    </div>
+                    <div class="iconBox"><i class="fa-regular fa-compass"></i></div>
+                </div>
+                <div class="card-custom">
+                    <div>
+                        <div class="numbers" id="wishlistCount">0</div>
+                        <div class="cardName">Wishlist</div>
+                    </div>
+                    <div class="iconBox"><i class="fa-solid fa-clipboard-list"></i></div>
+                </div>
+                <div class="card-custom">
+                    <div>
+                        <div class="numbers" id="totalExpenses">0</div>
+                        <div class="cardName">Total Expenses</div>
+                    </div>
+                    <div class="iconBox"><i class="fa-solid fa-money-bills"></i></div>
+                </div>
+            </div>
+
+            <!-- Sections -->
+            <div class="details">
+                <div class="recentPlace section" style="display: none; padding-bottom: 20px;" id="recent-places">
+                    <div class="cardHeader">
+                        <h2>Recent Places</h2>
+                    </div>
+                    <table class="dash-table">
+                        <thead class="dash-table-head">
+                            <tr>
+                                <th>Name</th>
+                                <th>Travel Date</th>
+                                <th>Expenses (₹)</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody class="dash-table-body" id="recentPlacesTbody">
+                            <!-- Dynamic rows will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Travel Bucket List Section -->
+                <div class="bucketList section" style="display: none;" id="bucket-list">
+                    <div class="cardHeader">
+                        <h2>Travel Bucket List</h2>
+                        <a href="#" class="btn-custom" data-modal="addBucketListModal">Add New</a>
+                    </div>
+                    <ul id="bucket-list-ul">
+                    </ul>
+                </div>
+
+                <!-- Expenses Section -->
+                <div class="expenses section" style="display: none; padding-bottom: 20px;" id="expenses">
+                    <div class="cardHeader">
+                        <h2>Travel Expenses</h2>
+                        <a href="#" class="btn-custom" data-modal="addExpenseModal">Add Expense</a>
+                    </div>
+                    <table id="expenses-table">
+                        <thead>
+                            <tr>
+                                <th>Place</th>
+                                <th>Amount (₹)</th>
+                                <th>Date</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Recent Activities Section -->
+                <div class="recentActivities section" id="recent-activities">
+                    <div class="cardHeader">
+                        <h2>Recent Activities</h2>
+                    </div>
+
+                    <h2 class="header-1">Hello, Traveler!</h2>
+                    <p>
+                        Welcome to your personal travel dashboard—your one-stop destination to track, plan, and relive
+                        your
+                        journeys. Whether you're an explorer at heart or a planner by nature, this space is designed to
+                        make
+                        your travels smoother and more memorable.
+                    </p>
+                    <ul>
+                        <li>Recent Destinations: Keep an eye on the places you've visited and revisit the ones that
+                            stood out.</li>
+                        <li>Expense Tracking: Log your travel expenses effortlessly and stay within your budget.</li>
+                        <li>Rate Your Experiences: Give your favorite spots the recognition they deserve.</li>
+                        <li> Travel History: Maintain a detailed record of past trips and future adventures.</li>
+                        <li>Journey Insights: Watch your map fill up as you explore new horizons.</li>
+                    </ul>
+
+                    Every journey tells a story, and this dashboard ensures that none of your experiences go unnoticed.
+                    Plan ahead, reminisce about past travels, and set your sights on new destinations—the world is!
+                </div>
+
+                <!-- Who am I Section -->
+                <div class="aboutMe section" style="display: none;" id="who-am-i">
+                    <div class="cardHeader">
+                        <h2>Who am I?</h2>
+                    </div>
+                    <div class="content">
+                        <h3>Personal Info</h3>
+                        <table id="personal-info">
+                            <tr>
+                                <td>Name</td>
+                                <td id="name-display" style="background-color: rgba(211, 211, 211, 0.311);">Utsav Mistry
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Password</td>
+                                <td style="background-color: rgba(211, 211, 211,0.311);">********</td>
+                            </tr>
+                            <tr>
+                                <td>Location</td>
+                                <td id="location-display" style="background-color: rgba(211, 211, 211,0.311);">Ahmedabad
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Email</td>
+                                <td id="email-display" style="background-color: rgba(211, 211, 211,0.311);">
+                                    mistryutsav300705@gmail.com</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="section settings" style="display: none;" id="settings">
+                    <div class="cardHeader">
+                        <h2>Settings</h2>
+                    </div>
+                    <ul>
+                        <li><a href="#" onclick="showUpdateProfile()"><i class="fa-regular fa-address-card"></i>Update
+                                Profile</a></li>
+                        <li><a href="#" onclick="showChangePassword()"><i class="fas fa-unlock-alt"></i>Change
+                                Password</a></li>
+                        <li><a href="./notification-prefrences.html"><i class="fa-regular fa-comments"></i>Notification
+                                Preferences</a></li>
+                    </ul>
+                </div>
+                <!-- logout section -->
+                <div class="section logout" style="display: none;" id="logout">
+                    <p>You logged out successfully</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="viewAllPlacesModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>View All Places</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Travel Date</th>
+                            <th>Expenses (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="view-all-places-tbody">
+                        <!-- Dynamic content will be added here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="addBucketListModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>Add to Bucket List</h2>
+                <input type="text" id="bucket-list-input" placeholder="Enter a new place">
+                <button class="btn-custom" id="addBucketListBtn">Add to Bucket List</button>
+            </div>
+        </div>
+
+        <div id="addExpenseModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>Add New Expense</h2>
+                <input type="text" id="expense-place" placeholder="Place">
+                <input type="number" id="expense-amount" placeholder="Amount (₹)">
+                <input type="date" id="expense-date">
+                <select id="expense-category">
+                    <option value="travel">Travel</option>
+                    <option value="food">Food</option>
+                    <option value="accommodation">Accommodation</option>
+                </select>
+                <button class="btn-custom" id="addExpenseBtn">Add Expense</button>
+            </div>
+        </div>
+
+        <div id="updateProfileModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn"><i class="fa-regular fa-circle-xmark"></i></span>
+                <h2>Update Profile</h2>
+                <form onsubmit="updateProfile(event)">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" value="" required><br><br>
+                    <label for="location">Location:</label>
+                    <input type="text" id="location" value="" required><br><br>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" value="" required><br><br>
+                    <button type="submit">Save</button>
+                    <button type="button" onclick="cancelUpdate()">Cancel</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="change-password-form" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>Change Password</h2>
+                <form onsubmit="changePassword(event)">
+                    <label for="current-password">Current Password:</label>
+                    <input type="password" id="current-password" required><br><br>
+                    <label for="new-password">New Password:</label>
+                    <input type="password" id="new-password" required><br><br>
+                    <label for="confirm-password">Confirm New Password:</label>
+                    <input type="password" id="confirm-password" required><br><br>
+                    <button type="submit">Change Password</button>
+                    <button type="button" onclick="cancelUpdate()">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Menu toggle
+        var toggle = document.querySelector('.toggle-custom');
+        var navigation = document.querySelector('.navigation-custom');
+        var main = document.querySelector('.main-custom');
+        toggle.addEventListener('click', function () {
+            navigation.classList.toggle('active');
+            main.classList.toggle('active');
+        });
+
+        // Navigation functionality
+        var navLinks = document.querySelectorAll('.navigation-custom ul li a');
+        var sections = document.querySelectorAll('.section');
+
+        function openSection(link) {
+            var sectionId = link.getAttribute('data-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].style.display = 'none';
+            }
+            var activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.style.display = 'block';
+            }
+        }
+
+        for (var i = 0; i < navLinks.length; i++) {
+            navLinks[i].addEventListener('click', function (e) {
+                e.preventDefault();
+                for (var j = 0; j < navLinks.length; j++) {
+                    navLinks[j].parentElement.classList.remove('active');
+                }
+                this.parentElement.classList.add('active');
+                openSection(this);
+            });
+        }
+
+        var userImageLinks = document.querySelectorAll('.user a');
+        for (var i = 0; i < userImageLinks.length; i++) {
+            userImageLinks[i].addEventListener('click', function (e) {
+                e.preventDefault();
+                var sectionId = this.getAttribute('data-section');
+                for (var j = 0; j < navLinks.length; j++) {
+                    if (navLinks[j].getAttribute('data-section') === sectionId) {
+                        for (var k = 0; k < navLinks.length; k++) {
+                            navLinks[k].parentElement.classList.remove('active');
+                        }
+                        navLinks[j].parentElement.classList.add('active');
+                        break;
+                    }
+                }
+                openSection(this);
+            });
+        }
+        var closeBtns = document.querySelectorAll('.close-btn');
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        for (var i = 0; i < closeBtns.length; i++) {
+            closeBtns[i].addEventListener('click', function () {
+                this.parentNode.parentNode.style.display = 'none';
+            });
+        }
+        var modalButtons = document.querySelectorAll('[data-modal]');
+        for (var i = 0; i < modalButtons.length; i++) {
+            modalButtons[i].addEventListener('click', function (e) {
+                var modalId = this.getAttribute('data-modal');
+                openModal(modalId);
+            });
+        }
+
+        var addBucketListBtn = document.getElementById('addBucketListBtn');
+        var bucketListInput = document.getElementById('bucket-list-input');
+        var bucketListUl = document.getElementById('bucket-list-ul');
+        addBucketListBtn.addEventListener('click', function () {
+            var newPlace = bucketListInput.value.trim();
+            if (newPlace) {
+                var li = document.createElement('li');
+                li.textContent = newPlace;
+                bucketListUl.appendChild(li);
+                bucketListInput.value = '';
+                // Update wishlist count
+                document.getElementById('wishlistCount').textContent = bucketListUl.children.length;
+            }
+        });
+
+        // Expense functionality
+        var addExpenseBtn = document.getElementById('addExpenseBtn');
+        var expensePlace = document.getElementById('expense-place');
+        var expenseAmount = document.getElementById('expense-amount');
+        var expenseDate = document.getElementById('expense-date');
+        var expenseCategory = document.getElementById('expense-category');
+        var expensesTableBody = document.getElementById('expenses-table').getElementsByTagName('tbody')[0];
+        addExpenseBtn.addEventListener('click', function () {
+            var place = expensePlace.value.trim();
+            var amount = expenseAmount.value.trim();
+            var date = expenseDate.value.trim();
+            var category = expenseCategory.value;
+            if (place && amount && date) {
+                // Add expense row
+                var newExpenseRow = expensesTableBody.insertRow();
+                newExpenseRow.innerHTML = '<td align="center">' + place + '</td><td align="center">' + amount + '</td><td align="center">' + date + '</td><td align="center">' + category + '</td>';
+                expensePlace.value = '';
+                expenseAmount.value = '';
+                expenseDate.value = '';
+                // Update total expenses
+                var totalExpensesElem = document.getElementById('totalExpenses');
+                var currentTotal = parseFloat(totalExpensesElem.textContent.replace(/[^0-9.-]+/g, "")) || 0;
+                totalExpensesElem.textContent = '₹' + (currentTotal + parseFloat(amount));
+                // Also add a corresponding row in Recent Places with a Rating option
+                addRecentPlaceRow(place, date, amount);
+            }
+        });
+        // Function to add a row in the Recent Places table.
+        // The row includes: Place Name, Travel Date, Expense, and a Rating dropdown.
+        function addRecentPlaceRow(placeName, travelDate, expense) {
+            var tbody = document.getElementById('recentPlacesTbody');
+            var newRow = document.createElement('tr');
+            // Create a rating dropdown element as a string.
+            var ratingDropdown = '<select><option value="" disabled selected>Rate</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>';
+            newRow.innerHTML = '<td>' + placeName + '</td>' +
+                '<td>' + travelDate + '</td>' +
+                '<td>' + expense + '</td>' +
+                '<td>' + ratingDropdown + '</td>';
+            tbody.appendChild(newRow);
+            updatePlacesCounts();
+        }
+        // Update Places Visited and Places Left counts dynamically.
+        function updatePlacesCounts() {
+            var recentPlacesTbody = document.getElementById('recentPlacesTbody');
+            var visitedCount = recentPlacesTbody.getElementsByTagName('tr').length;
+            document.getElementById('placesVisited').textContent = visitedCount;
+            var totalTarget = 100; // Adjust target as needed.
+            var leftCount = totalTarget - visitedCount;
+            if (leftCount < 0) { leftCount = 0; }
+            document.getElementById('placesLeft').textContent = leftCount;
+        }
+        // Call updatePlacesCounts on initial load (if there is pre-loaded data).
+        document.addEventListener("DOMContentLoaded", function () {
+            updatePlacesCounts();
+        });
+        // Profile update and password change functions
+        function toggleSection(sectionId) {
+            var sections = document.querySelectorAll('.section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].style.display = 'none';
+            }
+            document.getElementById(sectionId).style.display = 'block';
+        }
+        function showUpdateProfile() {
+            document.getElementById('updateProfileModal').style.display = 'block';
+            document.getElementById('change-password-form').style.display = 'none';
+        }
+        function showChangePassword() {
+            document.getElementById('updateProfileModal').style.display = 'none';
+            document.getElementById('change-password-form').style.display = 'block';
+        }
+        function cancelUpdate() {
+            document.getElementById('updateProfileModal').style.display = 'none';
+            document.getElementById('change-password-form').style.display = 'none';
+        }
+        function updateProfile(event) {
+            event.preventDefault();
+            var name = document.getElementById('name').value;
+            var location = document.getElementById('location').value;
+            var email = document.getElementById('email').value;
+            document.getElementById('name-display').textContent = name;
+            document.getElementById('location-display').textContent = location;
+            document.getElementById('email-display').textContent = email;
+            alert('Profile updated successfully!');
+            toggleSection('who-am-i');
+            document.getElementById('updateProfileModal').style.display = 'none';
+        }
+        function changePassword(event) {
+            event.preventDefault();
+            var newPassword = document.getElementById('new-password').value;
+            var confirmPassword = document.getElementById('confirm-password').value;
+            if (newPassword !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            alert('Password changed successfully!');
+            document.getElementById('change-password-form').style.display = 'none';
+        }
+        function searchGoogle() {
+            let query = document.getElementById("searchInput").value;
+            if (query.trim() !== "") {
+                window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}+travel`;
+            }
+        }
+
+        // Optional: Allow searching by pressing Enter key
+        document.getElementById("searchInput").addEventListener("keypress", function (event) {
+            if (event.key === "Enter") {
+                searchGoogle();
+            }
+        });
+    </script>
+</body>
+
+</html>
